@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f97316">
+  <title>KIN Control Center | Pluto-Tech</title>
+  <style>
+    :root {
+      --orange:#f97316; --orange-dark:#ea580c; --ink:#20242b;
+      --muted:#737b87; --line:#e7e9ed; --surface:#fff;
+      --page:#f4f5f7; --green:#15966a; --red:#d94b4b;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--page); color:var(--ink);
+      font-family:Inter,Segoe UI,Arial,sans-serif; }
+    .app { min-height:100vh; display:grid; grid-template-columns:245px 1fr; }
+    aside { background:#fff; border-right:1px solid var(--line); padding:24px 16px;
+      display:flex; flex-direction:column; gap:26px; }
+    .brand { display:flex; align-items:center; gap:11px; padding:0 8px; }
+    .logo { width:42px; height:42px; display:grid; place-items:center;
+      color:white; background:var(--orange); border-radius:13px; font-weight:900; }
+    .brand strong { display:block; font-size:17px; letter-spacing:.2px; }
+    .brand small { color:var(--muted); font-size:11px; }
+    .nav-label { padding:0 10px; color:#9aa1aa; font-size:10px;
+      font-weight:800; letter-spacing:1.2px; }
+    nav { display:grid; gap:6px; }
+    .nav-item { border:0; background:transparent; color:#626b77; text-align:left;
+      padding:12px 13px; border-radius:11px; font-size:13px; font-weight:650; }
+    .nav-item.active { background:#fff1e7; color:var(--orange-dark); }
+    .side-bottom { margin-top:auto; padding:14px; border:1px solid var(--line);
+      border-radius:14px; }
+    .side-bottom strong { font-size:12px; }
+    .side-bottom p { color:var(--muted); font-size:11px; line-height:1.5; margin:7px 0 0; }
+    main { min-width:0; padding:26px clamp(16px,3vw,38px) 35px; }
+    header { display:flex; justify-content:space-between; align-items:center;
+      gap:16px; margin-bottom:25px; }
+    h1 { font-size:24px; margin:0; letter-spacing:-.5px; }
+    .subtitle { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .connection { display:flex; align-items:center; gap:8px; padding:9px 12px;
+      border:1px solid var(--line); border-radius:30px; background:white;
+      color:var(--muted); font-size:12px; white-space:nowrap; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#d4a044; }
+    .dot.online { background:var(--green); }
+    .cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:13px;
+      margin-bottom:18px; }
+    .card { background:var(--surface); border:1px solid var(--line);
+      border-radius:16px; padding:17px; min-width:0; }
+    .card-label { color:var(--muted); font-size:11px; font-weight:650; }
+    .card-value { font-size:18px; font-weight:750; margin-top:9px; }
+    .card-note { color:var(--muted); font-size:11px; margin-top:5px; }
+    .workspace { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(230px,.8fr);
+      gap:16px; align-items:start; }
+    .panel { background:white; border:1px solid var(--line); border-radius:17px;
+      overflow:hidden; min-width:0; }
+    .panel-head { padding:17px 19px; border-bottom:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; gap:10px; }
+    .panel-head strong { font-size:14px; }
+    .panel-head span { color:var(--muted); font-size:11px; }
+    .chat-log { height:390px; overflow:auto; padding:18px; display:flex;
+      flex-direction:column; gap:13px; background:#fcfcfd; }
+    .message { max-width:86%; padding:11px 13px; border-radius:14px;
+      font-size:13px; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .message.kin { align-self:flex-start; background:#f0f1f3; border-bottom-left-radius:4px; }
+    .message.user { align-self:flex-end; background:#fff0e5; border-bottom-right-radius:4px; }
+    .message small { display:block; color:var(--muted); font-size:10px; margin-bottom:4px; }
+    .composer { display:flex; gap:9px; padding:13px; border-top:1px solid var(--line); }
+    .composer input { min-width:0; flex:1; border:1px solid var(--line);
+      border-radius:11px; padding:12px 13px; outline:none; font-size:13px; }
+    .composer input:focus { border-color:#f9a36b; box-shadow:0 0 0 3px #fff1e7; }
+    button { cursor:pointer; }
+    .send { border:0; border-radius:11px; padding:0 17px; color:white;
+      background:var(--orange); font-weight:700; }
+    .send:disabled { opacity:.5; cursor:not-allowed; }
+    .quick-list { padding:15px; display:grid; gap:10px; }
+    .quick { border:1px solid var(--line); border-radius:12px; padding:12px;
+      background:white; text-align:left; color:var(--ink); }
+    .quick b { display:block; font-size:12px; }
+    .quick span { color:var(--muted); font-size:11px; display:block; margin-top:4px; }
+    .notice { margin-top:15px; padding:13px 15px; border-radius:13px;
+      background:#fff8ef; color:#80502d; font-size:11px; line-height:1.5; }
+    .mobile-nav { display:none; }
+    @media(max-width:850px) {
+      .app { grid-template-columns:1fr; }
+      aside { display:none; }
+      main { padding:19px 14px 90px; }
+      header { align-items:flex-start; }
+      h1 { font-size:21px; }
+      .cards { gap:8px; }
+      .card { padding:13px 11px; }
+      .card-value { font-size:15px; }
+      .card-note { font-size:10px; }
+      .workspace { grid-template-columns:1fr; }
+      .chat-log { height:46vh; min-height:280px; }
+      .mobile-nav { display:flex; position:fixed; bottom:0; left:0; right:0;
+        background:#fff; border-top:1px solid var(--line); padding:10px 5px;
+        justify-content:space-around; z-index:5; }
+      .mobile-nav span { font-size:10px; color:var(--muted); text-align:center; }
+    }
+    @media(max-width:390px) {
+      .connection { font-size:10px; padding:8px; }
+      .cards { grid-template-columns:1fr 1fr; }
+      .cards .card:last-child { display:none; }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <div class="brand">
+      <div class="logo">K</div>
+      <div><strong>KIN CONTROL</strong><small>PLUTO-TECH ROBOTICS</small></div>
+    </div>
+    <div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active">◈ &nbsp; Overview</button>
+        <button class="nav-item">◎ &nbsp; AI Assistant</button>
+        <button class="nav-item">⌖ &nbsp; Robot Controls</button>
+        <button class="nav-item">▣ &nbsp; Live Vision</button>
+      </nav>
+    </div>
+    <div>
+      <div class="nav-label">SYSTEM</div>
+      <nav>
+        <button class="nav-item">⚙ &nbsp; Configuration</button>
+        <button class="nav-item">▤ &nbsp; System Monitor</button>
+      </nav>
+    </div>
+    <div class="side-bottom">
+      <strong>SOFTWARE MODE</strong>
+      <p>KIN is currently running through your laptop. Robot hardware will be added later.</p>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1>KIN Control Center</h1>
+        <p class="subtitle">Your robot's command and intelligence interface.</p>
+      </div>
+      <div class="connection"><i class="dot" id="statusDot"></i><span id="connectionText">Connecting...</span></div>
+    </header>
+
+    <section class="cards">
+      <div class="card"><div class="card-label">AI BRAIN</div><div class="card-value">Laptop</div><div class="card-note">Local KIN server</div></div>
+      <div class="card"><div class="card-label">ROBOT HARDWARE</div><div class="card-value" id="hardwareValue">Not connected</div><div class="card-note">Integration planned</div></div>
+      <div class="card"><div class="card-label">NETWORK MODE</div><div class="card-value">Phone hotspot</div><div class="card-note">Private local connection</div></div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel">
+        <div class="panel-head"><strong>Talk to KIN</strong><span>AI connection test</span></div>
+        <div class="chat-log" id="chatLog">
+          <div class="message kin"><small>KIN</small>Hello. KIN Control Center is starting. Send a message to test the phone-to-laptop connection.</div>
+        </div>
+        <form class="composer" id="chatForm">
+          <input id="messageInput" autocomplete="off" placeholder="Message KIN..." aria-label="Message KIN">
+          <button class="send" id="sendButton" type="submit">Send</button>
+        </form>
+      </div>
+
+      <div>
+        <div class="panel">
+          <div class="panel-head"><strong>System modules</strong><span>V1</span></div>
+          <div class="quick-list">
+            <button class="quick" type="button"><b>AI Assistant</b><span>Next: connect your existing KIN AI</span></button>
+            <button class="quick" type="button"><b>Voice interface</b><span>Next: phone microphone and speaker</span></button>
+            <button class="quick" type="button"><b>Live vision</b><span>Next: laptop camera stream</span></button>
+            <button class="quick" type="button"><b>Music system</b><span>Next: connect KIN music module</span></button>
+            <button class="quick" type="button"><b>Robot hardware</b><span>Waiting for ESP32 integration</span></button>
+          </div>
+        </div>
+        <div class="notice">Development mode: this first version tests the local connection only. Robot movement and hardware commands are intentionally inactive.</div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="mobile-nav">
+  <span>◈<br>Home</span><span>◎<br>AI</span><span>⌖<br>Robot</span><span>▣<br>Vision</span><span>⚙<br>Settings</span>
+</div>
+
+<script>
+  const chatLog = document.getElementById("chatLog");
+  const input = document.getElementById("messageInput");
+  const form = document.getElementById("chatForm");
+  const sendButton = document.getElementById("sendButton");
+  const statusDot = document.getElementById("statusDot");
+  const connectionText = document.getElementById("connectionText");
+  let socket;
+
+  function addMessage(sender, text) {
+    const bubble = document.createElement("div");
+    bubble.className = "message " + (sender === "You" ? "user" : "kin");
+    const label = document.createElement("small");
+    label.textContent = sender;
+    const body = document.createElement("div");
+    body.textContent = text;
+    bubble.append(label, body);
+    chatLog.appendChild(bubble);
+    chatLog.scrollTop = chatLog.scrollHeight;
+  }
+
+  function setConnection(online) {
+    statusDot.classList.toggle("online", online);
+    connectionText.textContent = online ? "Laptop connected" : "Reconnecting...";
+    sendButton.disabled = !online;
+  }
+
+  function connect() {
+    const scheme = location.protocol === "https:" ? "wss" : "ws";
+    socket = new WebSocket(`${scheme}://${location.host}/ws`);
+    socket.onopen = () => setConnection(true);
+    socket.onclose = () => {
+      setConnection(false);
+      setTimeout(connect, 1800);
+    };
+    socket.onerror = () => setConnection(false);
+    socket.onmessage = event => {
+      const data = JSON.parse(event.data);
+      if (data.type === "reply" || data.type === "error" || data.type === "info") {
+        addMessage("KIN", data.text);
+      }
+    };
+  }
+
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const text = input.value.trim();
+    if (!text || !socket || socket.readyState !== WebSocket.OPEN) return;
+    addMessage("You", text);
+    socket.send(JSON.stringify({type:"chat", text}));
+    input.value = "";
+    input.focus();
+  });
+
+  fetch("/api/status").catch(() => {});
+  connect();
+</script>
+</body>
+</html>

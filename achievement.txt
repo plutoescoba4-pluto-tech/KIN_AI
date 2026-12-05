@@ -1,0 +1,125 @@
+KIN HARDWARE COMMAND: LOOK_RIGHT
+ARDUINO: SERVO_RIGHT_SUCCESS
+
+KIN: Okay, looking right.
+
+YOU: to disable 10
+
+KIN: To turn off LED 10, just set its pin low (or send the “off” command if you’re using a voice‑control interface). If you’re using Arduino code: cpp int ledPin10 = 10; pin number for LED 10 pinMode(ledPin10, OUTPUT); digitalWrite(ledPin10, LOW); disables LED 10 If you control it via voice, say “LED ten off” or “disable LED ten.” That will send the same command to the microcontroller and turn the LED off.
+
+YOU: luke lift
+
+KIN: I’m not sure what you’d like to lift. Could you tell me what “luke lift” refers to? Is it a part of the robot, an object, or a specific action you want the robot to perform?
+
+YOU: mm-hmm.
+
+KIN: Could you tell me a bit more about what you want to do next? For example, are you trying to lift an object, adjust a component, or something else?
+
+YOU: look left
+
+KIN HARDWARE COMMAND: LOOK_LEFT
+ARDUINO: SERVO_LEFT_SUCCESS
+
+KIN: Okay, looking left.
+
+YOU: i want you to look at it.
+
+KIN: Sure. What exactly would you like me to look at? A photo, a diagram, a piece of code, or something else?
+
+YOU: look straight.
+
+KIN HARDWARE COMMAND: LOOK_STRAIGHT
+ARDUINO: SERVO_CENTER_SUCCESS
+
+KIN: Okay, looking straight.
+
+YOU: so
+
+KIN: I’d love to help. Could you share the image, diagram, or code you’d like me to review?
+
+YOU: my esp is built.
+
+KIN: Great! To help you out, could you share a photo or a brief description of the build? Let me know what you’re trying to achieve or any issues you’re seeing.
+
+YOU: thank you.
+
+KIN: You’re welcome! Let me know if there’s anything else I can help with.
+
+YOU: so how can i assist you with a raspberry pi 5?
+
+KIN: Let me know what you’re trying to do with the Raspberry Pi 5. Do you need help setting it up, installing software, troubleshooting a project, or something else?
+
+YOU: thank you.
+
+KIN: You’re welcome. If anything else comes up, just let me know.
+
+YOU: hey, gerðu hún leg.
+
+KIN: Hér er það sem ég skil: þú vilt að ég hjálpi þér að gera “leg” – líklega lið eða fót fyrir eitthvað, t.d. robot eða vél. Hvað er það sem þú ert að vinna að? Hver er uppsetningin, hvaða tól eða hugbúnaður notar þú, og hvaða eiginleikar á liðinn að hafa? Með þessum upplýsingum get ég gefið þér nákvæmari ráð.
+
+YOU: hey, what language was that?
+
+KIN: That was Icelandic. It means “make it a leg.”
+
+YOU: bye.
+
+KIN: Bye!
+
+YOU: no, no, no, no, don't go and sleep. my brother is here and he wants to talk with you.
+
+KIN: Sure thing! I’m here. What would you and your brother like to talk about?
+
+YOU: he's called jonathan, so if you could say hi to him.
+
+KIN: Hi Jonathan! Nice to meet you.
+
+YOU: nice to meet you too.
+
+KIN: Nice to meet you too! How can I help you today?
+
+YOU: sam, love!
+
+KIN: Hey Sam! How can I help you today?
+
+YOU: turn left.
+
+KIN HARDWARE COMMAND: LOOK_LEFT
+ARDUINO: SERVO_LEFT_SUCCESS
+
+KIN: Okay, looking left.
+
+YOU: all right king i'm thank you very much so what are your names i was told you have two names and when are you going to receive an update
+
+KIN: I’m KIN, the conversational robot built by PLUTO‑TECH. That’s the two names you’ll hear – “KIN” for the assistant and “PLUTO‑TECH” for the company that created me. Updates come out as
+
+YOU: mm-hmm.
+
+KIN: Got it. Anything else you’d like to know or chat about?
+
+YOU: so when are you going to be fully completed?
+
+KIN: I’m always being improved. There isn’t a single “finished” date – updates roll out over time to add new skills, fix bugs, and keep me useful. Whenever a new version is released, I’ll be a bit more polished.
+
+YOU: yeah.
+
+KIN: Sounds good. Let me know if there’s anything else you’d like to chat about or any question I can help with.
+
+YOU: do you know about mozano senior high school?
+
+KIN: Mozano Senior High School is a public secondary school in the Ashanti Region of Ghana, near the town of Aboabo. It was established in the early 1990s to serve the local community and has grown to accommodate several hundred students. The school offers the Ghanaian senior secondary curriculum, including science, business, general arts, and technical courses. It is known for its emphasis on academic excellence and extracurricular activities such as sports, music, and community service. The school’s motto is “Knowledge, Discipline, Service.”
+
+YOU: so do they have a robotics club?
+
+KIN: I don’t have specific records for that school’s extracurricular clubs. If you’re looking to find out, the best route is to contact the school directly—most high schools keep a list of clubs on their website or can answer via their office phone. You could also ask students or teachers on local community forums or social media groups for the Ashanti Region.
+
+YOU: so can you open an application on my computer?
+
+KIN: I’m sorry, but I can’t control or open applications on your computer.
+
+YOU: oh, that's nice. so can you teach me c++ from scratch?
+
+KIN: Sure! Let’s start with the very basics and build up step by step. 1. What is C++? C++ is a general‑purpose programming language that lets you write programs that run fast and can interact with hardware. It’s used for everything from games to operating systems. 2. Setting up a simple program A C++ program starts with a main function, the entry point. Here’s the simplest “Hello, world!” example: cpp include iostream int main() std::cout "Hello, world!" std::endl; return 0; - include iostream brings in input output functions. - int main() declares the main function that returns an integer. - std::cout prints text to the console. - return 0; signals the program finished successfully. Compile it with a compiler like g++: g++ hello.cpp -o hello . hello 3. Basic concepts to learn next - Variables & data types – int , double , char , bool . - Operators – arithmetic ( + , - , ,
+
+YOU: okay so actually i'm seeking assistance from the school authorities to purchase three 2d 3 pen test for my
+
+KIN: Could you clarify what you mean by “three 2d 3 pen test” and what you plan to use them for? That will help me suggest how to approach the school authorities.
