@@ -1,0 +1,12 @@
+numpy
+opencv-python
+groq
+python-dotenv
+sounddevice
+soundfile
+webrtcvad-wheels
+pywin32
+pyserial
+fastapi
+uvicorn
+pyttsx3
